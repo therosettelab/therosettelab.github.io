@@ -1,0 +1,254 @@
+/*-- scss:defaults --*/
+// Paleta Rosette Lab, estilo revista (modo oscuro).
+// $rl-bright es el color de los titulares sobre fondo oscuro (como el azul de la Gaceta).
+// Para un look aún más parecido a la Gaceta, prueba $rl-bright: #7cc4f2;
+$rl-paper: #0d1018;
+$rl-ink: #e9ecf3;
+$rl-muted: #a4abbc;
+$rl-accent: #f28fad;
+$rl-bright: #f28fad;
+$rl-navy: #0a1228;
+$rl-black: #000000;
+$rl-line: #262c3b;
+$rl-card: #151b28;
+
+$web-font-path: false; // el blog trae sus propias fuentes (carpeta fonts/)
+$body-bg: $rl-paper;
+$body-color: $rl-ink;
+$primary: $rl-accent;
+$secondary: $rl-muted;
+$link-color: $rl-accent;
+$border-color: $rl-line;
+
+$rl-display: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+$rl-ui: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-sans-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: $rl-display;
+$headings-font-weight: 600;
+$font-size-root: 18px;
+$line-height-base: 1.65;
+
+$navbar-bg: $rl-black;
+$navbar-fg: #ffffff;
+$navbar-hl: $rl-bright;
+$footer-bg: $rl-black;
+$footer-fg: #c9cdd6;
+$title-banner-bg: $rl-navy;
+$title-banner-color: #ffffff;
+$toc-color: $rl-accent;
+$code-color: $rl-accent;
+$code-block-bg: $rl-card;
+$table-border-color: $rl-line;
+
+/*-- scss:rules --*/
+:root {
+  --rl-paper: #{$rl-paper}; --rl-ink: #{$rl-ink}; --rl-muted: #{$rl-muted};
+  --rl-accent: #{$rl-accent}; --rl-bright: #{$rl-bright}; --rl-navy: #{$rl-navy};
+  --rl-black: #{$rl-black}; --rl-line: #{$rl-line}; --rl-card: #{$rl-card};
+}
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---------- Cabecera negra ---------- */
+.navbar { border-bottom: 3px solid var(--rl-bright); box-shadow: none; }
+.navbar-brand .navbar-title {
+  font-family: $rl-display; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; font-size: 1.2rem;
+}
+.navbar-logo { height: 30px; width: 30px; max-height: none; }
+.navbar .nav-link { font-family: $rl-display; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.95rem; }
+#quarto-search, .quarto-color-scheme-toggle { color: #fff; }
+
+/* ---------- Texto general ---------- */
+h1, h2, h3, h4, .title { font-family: $rl-display; }
+h2 {
+  text-transform: uppercase; letter-spacing: 0.01em; font-size: 1.75rem; line-height: 1.15;
+  border-bottom: none; border-top: 4px solid var(--rl-ink);
+  padding-top: 0.55rem; margin-top: 2.6rem;
+}
+h3 { text-transform: uppercase; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.02em; margin-top: 1.9rem; }
+main p a, main li a, main td a {
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--rl-accent) 45%, transparent);
+}
+main p a:hover, main li a:hover { text-decoration-color: var(--rl-accent); }
+strong { font-weight: 650; }
+
+/* Interfaz, metadatos y pies de foto en letra sin remates */
+.navbar, .nav-footer, .sidebar, #TOC, .quarto-title-meta, .quarto-category, .listing-category,
+figcaption, .figure-caption, table, .callout, .rl-ui, .citation, #refs, .csl-bib-body {
+  font-family: $rl-ui;
+}
+
+/* ---------- Encabezado de cada entrada (banda azul marino) ---------- */
+.quarto-title-banner { border-bottom: 3px solid var(--rl-bright); padding-bottom: 1.8rem !important; }
+.quarto-title-banner .title {
+  text-transform: uppercase; font-weight: 600; letter-spacing: 0.005em;
+  font-size: clamp(2.1rem, 6.2vw, 3.6rem); line-height: 1.04;
+}
+.quarto-title-banner .subtitle {
+  font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: 1.2rem; color: #d6dcec; margin-top: 0.7rem;
+}
+.quarto-title-banner .description { color: #e6eaf4; }
+.quarto-title-banner .quarto-category {
+  background: transparent !important; color: var(--rl-bright) !important;
+  border: 1px solid var(--rl-bright) !important; border-radius: 0 !important;
+  font-family: $rl-display; text-transform: uppercase !important; letter-spacing: 0.08em;
+  font-size: 0.72rem !important; padding: 0.1rem 0.5rem !important;
+}
+.quarto-title-meta-heading { font-family: $rl-display; letter-spacing: 0.1em; }
+.quarto-category, .listing-category {
+  background: var(--rl-card) !important; color: var(--rl-accent) !important; border: none !important;
+  border-radius: 0 !important; font-family: $rl-display; text-transform: uppercase !important;
+  letter-spacing: 0.08em; font-size: 0.72rem !important;
+}
+
+/* Figuras con pie estilo revista */
+figure, .quarto-figure { margin: 1.6rem 0; }
+figcaption, .figure-caption {
+  font-size: 0.92rem !important; line-height: 1.45; color: var(--rl-ink) !important;
+  text-align: left !important; border-top: 1px solid var(--rl-line); padding-top: 0.5rem; margin-top: 0.4rem;
+}
+figcaption strong { font-weight: 700; }
+.credit { color: var(--rl-muted); font-size: 0.85em; }
+
+/* Recuadro "In short" */
+.callout.callout-style-simple {
+  background: var(--rl-navy) !important; color: #eef1f8; border: none !important;
+  border-left: 6px solid var(--rl-bright) !important; border-radius: 0 !important;
+  padding: 1.1rem 1.3rem !important;
+}
+.callout.callout-style-simple .callout-body-container { font-size: 1.02rem; }
+.callout.callout-style-simple h2, .callout.callout-style-simple .callout-title-container {
+  border: none; margin: 0 0 0.5rem; padding: 0; font-family: $rl-display; text-transform: uppercase;
+  letter-spacing: 0.12em; font-size: 0.95rem; color: var(--rl-bright);
+}
+
+/* Ficha "At a glance" */
+.rl-glance table { font-size: 0.98rem; border-top: 2px solid var(--rl-ink); }
+.rl-glance thead { display: none; }
+.rl-glance table td:first-child {
+  white-space: nowrap; width: 8.5rem; font-family: $rl-display; text-transform: uppercase;
+  letter-spacing: 0.06em; font-size: 0.85rem; color: var(--rl-muted); font-weight: 500;
+}
+
+/* Código, referencias, pie */
+div.sourceCode, pre.sourceCode { border: 1px solid var(--rl-line); border-radius: 0; }
+code { font-size: 0.86em; }
+#refs, .csl-bib-body { font-size: 0.92rem; }
+.csl-entry { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+.nav-footer { border-top: 3px solid var(--rl-bright); font-size: 0.85rem; }
+.nav-footer a { color: #fff; }
+
+/* ---------- Portada tipo revista (index) ---------- */
+.rl-wrap { grid-column: screen-start-inset / screen-end-inset !important; display: block !important; width: 100%; max-width: 1120px; margin: 0 auto; }
+.rl-cover { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; margin: 1.2rem 0 0; }
+.rl-cover-side {
+  background: var(--rl-black); color: #fff; padding: 1.4rem 1.1rem; display: flex;
+  flex-direction: column; gap: 0.9rem;
+}
+.rl-cover-side img { width: 92px; height: 92px; }
+.rl-mast { font-family: $rl-display; font-weight: 600; font-size: 1.9rem; line-height: 0.95; text-transform: uppercase; margin: 0; letter-spacing: 0.01em; }
+.rl-mast span { color: var(--rl-bright); }
+.rl-mast-sub { font-family: $rl-ui; font-size: 0.72rem; line-height: 1.3; text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em; margin: 0; color: #e7e9ef; }
+.rl-mast-issue {
+  margin: auto 0 0; padding-top: 0.9rem; border-top: 1px solid #3a3d45;
+  font-family: $rl-display; font-size: 2.6rem; font-weight: 300; line-height: 1;
+}
+.rl-mast-issue small { display: block; font-size: 0.7rem; letter-spacing: 0.14em; color: #b9bcc6; font-weight: 500; margin-bottom: 0.25rem; }
+.rl-mast-url { font-family: $rl-ui; font-size: 0.74rem; font-weight: 700; margin: 0; color: #fff; }
+
+.rl-cover-main, .rl-cover-side { min-width: 0; grid-column: auto !important; }
+.rl-issue-line {
+  font-family: $rl-ui; font-weight: 700; font-size: 0.8rem; text-align: right;
+  margin: 0; padding: 0.45rem 0.9rem; color: var(--rl-ink); background: var(--rl-paper);
+}
+.rl-cover-link {
+  display: block; background: linear-gradient(180deg, #0b1636 0%, #0a1228 55%, #0a1228 100%);
+  color: #fff !important; text-decoration: none !important; padding: 2.2rem 1.4rem 1.4rem; text-align: center;
+}
+.rl-cover-kicker {
+  font-family: $rl-display; font-weight: 600; color: var(--rl-bright); margin: 0;
+  font-size: clamp(3.4rem, 12vw, 7.2rem); line-height: 0.95; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.rl-cover-deck {
+  font-family: $rl-display; font-weight: 300; text-transform: uppercase; color: #fff;
+  font-size: clamp(1rem, 2.9vw, 1.65rem); line-height: 1.2; letter-spacing: 0.03em;
+  margin: 0.6rem auto 0.3rem; max-width: 34ch;
+}
+.rl-cover-title {
+  font-family: $rl-display; font-weight: 600; text-transform: uppercase; color: #fff;
+  font-size: clamp(1.9rem, 6.4vw, 3.7rem); line-height: 1.04; letter-spacing: 0.005em;
+  border: none; padding: 0; margin: 0 auto; max-width: 18ch;
+}
+.rl-cover-title::before { display: none; }
+.rl-cover-title .accent { color: var(--rl-bright); }
+.rl-cover-art { display: block; width: calc(100% + 2.8rem); max-width: none; margin: 1.4rem -1.4rem 0; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.rl-cover-tease {
+  font-family: $rl-display; font-weight: 500; color: #fff; margin: 0.4rem 0 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.55rem); line-height: 1.2;
+}
+.rl-cover-section {
+  font-family: $rl-ui; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.78rem; margin: 0.5rem 0 0; color: #fff;
+}
+.rl-cover-link:hover .rl-cover-section { color: var(--rl-bright); }
+.rl-cover-caption {
+  font-family: $rl-ui; font-size: 0.92rem; line-height: 1.4; color: var(--rl-ink);
+  margin: 0; padding: 0.55rem 0.9rem 0;
+}
+.rl-cover-caption strong { font-weight: 700; }
+.rl-cover-caption span { font-size: 0.85em; color: var(--rl-muted); }
+
+@media (max-width: 767.98px) {
+  .rl-cover { grid-template-columns: minmax(0, 1fr) !important; margin-top: 0; }
+  .rl-cover-side { flex-direction: row; align-items: center; gap: 0.8rem; padding: 0.9rem 1rem; flex-wrap: wrap; }
+  .rl-cover-side img { width: 54px; height: 54px; }
+  .rl-mast { font-size: 1.5rem; }
+  .rl-mast-sub { flex: 1 1 9rem; }
+  .rl-mast-issue { margin: 0 0 0 auto; padding: 0; border: none; font-size: 1.9rem; text-align: right; }
+  .rl-mast-url { display: none; }
+  .rl-issue-line { text-align: left; font-size: 0.74rem; }
+  .rl-cover-link { padding: 1.6rem 1rem 1.2rem; }
+  .rl-cover-art { width: calc(100% + 2rem); margin: 1.1rem -1rem 0; }
+}
+
+/* Archivo de entradas */
+.rl-archive-head { margin-top: 2.4rem; }
+.rl-archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.6rem; margin-top: 1rem; }
+.rl-arch-item { display: block; color: var(--rl-ink) !important; text-decoration: none !important; border-top: 2px solid var(--rl-ink); padding-top: 0.7rem; }
+.rl-arch-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; margin-bottom: 0.7rem; background: var(--rl-navy); }
+
+.rl-arch-meta { display: block; font-family: $rl-display; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.76rem; color: var(--rl-accent); margin: 0 0 0.3rem; }
+.rl-arch-title { display: block; font-family: $rl-display; font-size: 1.3rem; line-height: 1.15; margin: 0 0 0.4rem; font-weight: 600; text-transform: uppercase; }
+.rl-arch-desc { display: block; font-size: 0.98rem; color: var(--rl-muted); }
+.rl-arch-item:hover .rl-arch-title { color: var(--rl-accent); }
+.rl-lede { font-size: 1.05rem; color: var(--rl-muted); max-width: 40rem; }
+
+/* Página About */
+.rl-about-links ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.rl-about-links a {
+  display: inline-block; border: 2px solid var(--rl-ink); padding: 0.2rem 0.8rem;
+  text-decoration: none !important; font-family: $rl-display; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-brand .navbar-title { font-size: 1.05rem; }
+  .navbar-logo { height: 26px; width: 26px; }
+}
+
+/* Póster como imagen principal: se muestra completo, como lámina enmarcada */
+.rl-cover-art.is-poster {
+  width: auto !important; max-width: 100%; max-height: 82vh; margin: 1.6rem auto 0 !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+  border: 6px solid #ffffff; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.rl-arch-item img.is-poster { object-fit: contain; padding: 0.6rem; }
+img.rl-poster {
+  display: block; width: auto; max-width: 100%; max-height: 85vh; margin: 0 auto;
+  border: 1px solid var(--rl-line); box-shadow: 0 10px 28px rgba(10, 18, 40, 0.18); cursor: zoom-in;
+}
+.quarto-figure:has(img.rl-poster) + p .btn, p:has(> .btn) { text-align: center; }

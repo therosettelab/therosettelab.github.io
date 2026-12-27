@@ -1,0 +1,40 @@
+<%
+// Portada tipo revista: muestra la entrada más reciente.
+// Los textos salen de los campos cover-* del encabezado de cada entrada.
+// En cover-headline, lo que pongas entre [[ ]] sale en color de acento.
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const accent = (s) => esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="accent">$1</span>');
+for (const item of items) {
+const kicker = item['cover-kicker'] || (item.categories && item.categories[0]) || '';
+const deck = item['cover-deck'] || '';
+const headline = item['cover-headline'] || item.title;
+const tease = item['cover-tease'] || item.subtitle || '';
+const section = item['cover-section'] || 'Research note';
+const issue = item['cover-issue'] || '';
+const caption = item['cover-caption'] || '';
+const credit = item['cover-credit'] || '';
+const when = item['cover-date'] || item.date;
+const artClass = item['cover-style'] === 'poster' ? 'rl-cover-art is-poster' : 'rl-cover-art';
+%>
+<article class="rl-cover">
+<div class="rl-cover-side">
+<img src="images/logo.svg" alt="">
+<p class="rl-mast">Rosette<br>Lab <span>Notes</span></p>
+<p class="rl-mast-sub">Public research log on biomedical engineering and AI for health</p>
+<% if (issue) { %><p class="rl-mast-issue"><small>No.</small><%= esc(issue) %></p><% } %>
+<p class="rl-mast-url">therosettelab.github.io</p>
+</div>
+<div class="rl-cover-main">
+<p class="rl-issue-line">Research log · <%= esc(when) %><% if (issue) { %> · No. <%= esc(issue) %><% } %></p>
+<a class="rl-cover-link" href="<%= item.path %>">
+<p class="rl-cover-kicker"><%= esc(kicker) %></p>
+<% if (deck) { %><p class="rl-cover-deck"><%= esc(deck) %></p><% } %>
+<h2 class="rl-cover-title"><%= accent(headline) %></h2>
+<% if (item.image) { %><img class="<%= artClass %>" src="<%= item.image %>" alt="<%= esc(item['image-alt']) %>"><% } %>
+<% if (tease) { %><p class="rl-cover-tease"><%= esc(tease) %></p><% } %>
+<p class="rl-cover-section"><%= esc(section) %> | Read the note →</p>
+</a>
+<% if (caption) { %><p class="rl-cover-caption"><strong><%= esc(caption) %></strong> <span><%= esc(credit) %></span></p><% } %>
+</div>
+</article>
+<% } %>

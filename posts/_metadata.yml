@@ -1,0 +1,9 @@
+# Ajustes que comparten todas las entradas del blog
+author: "Rosa"
+toc: true
+title-block-banner: true
+# Cuando pongas tu nombre completo arriba (author), cambia esto a true:
+# así cada entrada muestra cómo citarla (BibTeX) y Google Scholar la puede indexar.
+citation: false
+# Los notebooks no se vuelven a ejecutar al publicar: se usa el resultado que ya subiste
+freeze: true

@@ -1,0 +1,34 @@
+---
+pagetitle: "Rosette Lab Notes · research log"
+description: "A public research log on biomedical engineering and AI for health."
+toc: false
+page-layout: full
+html-math-method: plain
+listing:
+  - id: cover
+    contents: posts
+    sort: "date desc"
+    max-items: 1
+    type: custom
+    template: _templates/cover.ejs
+    date-format: "dddd D MMMM YYYY"
+  - id: archive
+    contents: posts
+    sort: "date desc"
+    type: custom
+    template: _templates/archive.ejs
+    date-format: "MMM YYYY"
+    feed: true
+---
+
+::: rl-wrap
+::: {#cover}
+:::
+
+## All notes {.rl-archive-head}
+
+[I'm Rosa, a biomedical engineering student at UAEMéx in México. Each note records one step of a project: what I did, what came out of it and what comes next, with references so anyone can check the work.]{.rl-lede}
+
+::: {#archive}
+:::
+:::

@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - fonts/
+
+lang: en
+
+website:
+  title: "Rosette Lab Notes"
+  description: "A public research log on biomedical engineering and AI for health, by Rosa (Rosette Lab)."
+  # Si tu usuario de GitHub no es "therosettelab", cambia esta dirección por la tuya.
+  site-url: "https://therosettelab.github.io"
+  favicon: images/logo.svg
+  open-graph: true
+  page-navigation: false
+  back-to-top-navigation: true
+  navbar:
+    logo: images/logo.svg
+    logo-alt: "Rosette Lab"
+    left:
+      - href: index.qmd
+        text: Notes
+      - href: about.qmd
+        text: About
+    right:
+      - icon: instagram
+        href: https://www.instagram.com/therosettelab
+        aria-label: Instagram
+      - icon: youtube
+        href: https://www.youtube.com/@therosettelab
+        aria-label: YouTube
+      - icon: tiktok
+        href: https://www.tiktok.com/@therosettelab
+        aria-label: TikTok
+      - icon: rss
+        href: index.xml
+        aria-label: RSS feed
+  page-footer:
+    left: "© 2026 Rosa · Rosette Lab"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [cosmo, styles/dark.scss]
+    css: styles/fonts.css
+    toc: true
+    toc-title: "On this page"
+    smooth-scroll: true
+    link-external-newwindow: true
+    link-external-icon: false
+    highlight-style: a11y
+    date-format: long

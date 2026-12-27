@@ -1,0 +1,15 @@
+<%
+// Archivo: todas las entradas, de la más reciente a la más antigua.
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+%>
+<div class="rl-archive">
+<% if (items.length === 0) { %><p class="rl-lede">The first note is on its way.</p><% } %>
+<% for (const item of items) { %>
+<a class="rl-arch-item" href="<%= item.path %>">
+<% if (item.image) { %><img src="<%= item.image %>" alt=""<% if (item['cover-style'] === 'poster') { %> class="is-poster"<% } %>><% } %>
+<span class="rl-arch-meta"><%= esc(item['cover-section'] || 'Note') %> · <%= esc(item.date) %></span>
+<span class="rl-arch-title"><%= esc(item.title) %></span>
+<% if (item.description) { %><span class="rl-arch-desc"><%= esc(item.description) %></span><% } %>
+</a>
+<% } %>
+</div>

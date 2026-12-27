@@ -1,0 +1,62 @@
+---
+# PLANTILLA DE ENTRADA
+# 1. Crea una carpeta nueva dentro de posts/, por ejemplo: posts/2027-01-baseline-model/
+# 2. Copia este archivo ahí con el nombre index.qmd
+# 3. Llena los campos de arriba y las secciones de abajo (en inglés)
+# 4. Si aún no quieres publicarla, deja draft: true. Cámbialo a false para que aparezca.
+title: "Short, specific title of the note"
+subtitle: "Optional: one line that adds context"
+description: "One sentence: what this note is about and why it matters."
+date: 2027-01-15
+categories: [project-name, method, topic]
+image: cover.png            # imagen de portada en la misma carpeta (opcional)
+bibliography: references.bib # exporta tu colección de Zotero como BibTeX con este nombre
+draft: true
+# Portada tipo revista (la usa la entrada más reciente). Lo que va entre [[ ]] sale en color.
+cover-issue: 2
+cover-kicker: "PALABRA CLAVE"          # 1 a 3 palabras, sale enorme (como «DESI»)
+cover-deck: "(una frase entre paréntesis que da contexto)"
+cover-headline: "Titular corto con [[palabras en color]]"
+cover-tease: "Una línea que invita a leer"
+cover-section: "Project"              # Conference, Project, Notebook, Reading…
+cover-caption: "The image shows… (qué se ve en la portada)."
+cover-credit: "Image: Rosette Lab."
+---
+
+::: {.callout-note appearance="simple" icon="false"}
+## In short
+
+About 150 words. What I did, what came out of it, and what I'll do next.
+:::
+
+## At a glance {.rl-glance}
+
+|                |                                  |
+|----------------|----------------------------------|
+| **Date**       |                                  |
+| **What I did** |                                  |
+| **Result**     |                                  |
+| **Next step**  |                                  |
+
+## What I did
+
+Describe the method. Cite papers like this [@citationkey], using the key from Zotero.
+
+## Result
+
+What came out of it, including what didn't work. Add a figure:
+
+![Caption of the figure.](figure.png){fig-alt="Description of the figure for screen readers."}
+
+## Next step
+
+What I'll do next, and when.
+
+## Links
+
+- [Notebook or code](https://github.com/)
+
+## References
+
+::: {#refs}
+:::

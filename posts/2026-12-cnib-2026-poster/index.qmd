@@ -1,0 +1,103 @@
+---
+title: "Presenting at CNIB 2026: AI and portable fundus imaging for asymmetric optic disc changes"
+subtitle: "My first research poster, and what it taught me about turning an idea into a device"
+description: "One framework, two settings: astronaut eye health in space and eye screening in rural communities. Notes from my poster at the 49th Mexican Conference on Biomedical Engineering."
+# Fecha de la presentación en el congreso (CNIB 2026, 15–17 de octubre). Se muestra solo el mes.
+date: 2026-10-15
+date-format: "MMMM YYYY"
+published-title: "Presented"
+# Fecha en que escribiste la entrada
+date-modified: 2026-12-19
+modified-title: "Written up"
+categories: [conference, ophthalmology, deep learning, SANS, poster]
+# Imagen principal (portada del blog y miniatura): tu póster. Guárdalo en esta carpeta como poster.jpg
+image: poster.jpg
+image-alt: "Research poster presented at CNIB 2026: detection of asymmetric optic disc changes with AI and portable retinography."
+bibliography: references.bib
+# Portada tipo revista (solo la usa la entrada más reciente). Lo que va entre [[ ]] sale en color.
+cover-issue: 1
+cover-date: "Presented in October 2026"
+cover-kicker: "CNIB 2026"
+cover-deck: "(Mexico's national congress of biomedical engineering, in Oaxaca)"
+cover-headline: "My first poster: AI to spot [[asymmetric optic discs]]"
+cover-tease: "One framework, two worlds: astronaut eye health and rural screening"
+cover-section: "Conference"
+cover-style: poster
+cover-caption: "The image shows my research poster, presented in the Emerging Biomedical Innovation poster session at CNIB 2026 in Oaxaca."
+cover-credit: "Poster: Rosa."
+---
+
+![**My research poster at CNIB 2026**, presented in the Emerging Biomedical Innovation poster session in Oaxaca. Click the image to enlarge it. [Poster: Rosa.]{.credit}](poster.jpg){.lightbox .rl-poster fig-alt="Research poster presented at CNIB 2026: detection of asymmetric optic disc changes with AI and portable retinography."}
+
+[Download the poster (PDF)](poster.pdf){.btn .btn-outline-primary download="rosette-lab-cnib-2026-poster.pdf"}
+
+::: {.callout-note appearance="simple" icon="false"}
+## In short
+
+In October 2026 I presented my first research poster at CNIB 2026, the 49th Mexican Conference on Biomedical Engineering, in Oaxaca. The poster proposes a computational framework that pairs a portable fundus camera with a deep-learning model to flag changes in the optic disc, with a focus on differences between a person's two eyes. The same tool targets two very different settings. In space, optic disc edema is one of the signs of spaceflight-associated neuro-ocular syndrome (SANS) in astronauts on long missions. On Earth, a swollen optic disc can signal raised intracranial pressure, as in idiopathic intracranial hypertension, in places where specialist eye care is hard to reach. The work is still at the proposal stage: there is no trained model or clinical data yet. I also joined a pre-conference workshop on taking medical technology from concept to market. Next, I decide whether this becomes my main research line.
+:::
+
+## At a glance {.rl-glance}
+
+|                |                                                                                                                  |
+|----------------|------------------------------------------------------------------------------------------------------------------|
+| **Date**       | 15–17 October 2026                                                                                               |
+| **Event**      | [CNIB 2026](http://www.cnib.org.mx), XLIX Congreso Nacional de Ingeniería Biomédica (SOMIB), Oaxaca, México       |
+| **Session**    | Emerging Biomedical Innovation posters                                                                            |
+| **What I did** | Proposed and presented a framework for AI-based detection of asymmetric optic disc changes with portable fundus imaging |
+| **Result**     | Accepted, presented, and certified as speaker; first draft of a technology-transfer dossier                       |
+| **Next step**  | Decide in January 2027 whether this becomes my main research line                                                |
+
+## What I did
+
+My poster was titled *"Detección de alteraciones asimétricas del disco óptico mediante IA y retinografía portátil: aplicación dual SANS y salud rural"*, which in English reads: detecting asymmetric optic disc changes with AI and portable retinography, a dual application for SANS and rural health.
+
+### One sign, two worlds
+
+The optic disc is the point where the optic nerve leaves the eye, and it is visible in a photograph of the back of the eye (a fundus photograph). When it swells, that swelling is a clue that something is pushing on the nerve.
+
+**In space.** After long missions on the International Space Station, NASA documented optic disc edema, globe flattening, choroidal folds and shifts toward farsightedness in astronauts [@mader2011]. These findings are now grouped as spaceflight-associated neuro-ocular syndrome, and the edema can appear in one eye or both [@lee2020]. Monitoring them matters for longer missions, and a compact, automated tool is a natural fit for that setting.
+
+**On Earth.** A swollen optic disc caused by raised pressure inside the skull (papilledema) is a key sign in conditions such as idiopathic intracranial hypertension [@mollan2018]. The catch is that the exam that finds it is not easy: physicians who are not ophthalmologists often don't feel confident doing direct ophthalmoscopy [@milea2020]. In many rural clinics, the first doctor a patient sees is a general physician, not an eye specialist.
+
+### The idea
+
+The framework I proposed has three parts:
+
+1. **Capture.** A portable fundus camera takes a photo of each eye.
+2. **Analyze, offline.** A deep-learning model compares each optic disc with images of healthy eyes and compares the two eyes with each other. It runs on the device, so it works without internet.
+3. **Flag.** The output is an asymmetry analysis that helps a general physician decide whether to refer the patient to a specialist.
+
+The idea builds on strong prior work. The BONSAI group developed and tested a deep-learning system with 15,846 fundus photographs and showed that it could separate papilledema from normal discs and from other disc abnormalities [@milea2020]. Those photos were taken with dilated pupils on conventional digital fundus cameras, so a big open question for my project is how well this transfers to a portable camera in the field.
+
+## Result
+
+- **Accepted and presented.** The poster was accepted to the Emerging Biomedical Innovation poster session, and I presented it in Oaxaca, with a speaker certificate.
+- **From concept to market.** The day before the congress, on 14 October, I took the pre-conference workshop *"Del concepto al mercado"* (From concept to market), led by Agustín Carrillo García (FCP Biotech). We built a technology-transfer folder for a device idea; for my project, that became a 45-page dossier for a Class I portable retinography device with offline AI for rural clinics, covering design inputs and outputs, verification and validation, risk management, intellectual property and regulatory compliance.
+- **Honest status.** This is a proposal. I have not trained a model or collected images yet, so there are no performance numbers here.
+
+## What I learned
+
+- **Two audiences sharpen one question.** Explaining the same tool to a space-medicine reader and to a rural-health reader forced me to state the core measurement plainly: the optic disc, compared across eyes and against healthy references.
+- **Design as a device from day one.** Thinking about who uses it (a general physician), where (no internet), and how it is powered (batteries) changed my design choices before writing any code.
+- **A proposal is not evidence.** Presenting an idea is a good start; my next poster should come with data.
+
+## Open questions I'm taking forward
+
+- How well does an asymmetry-first approach handle swelling that affects both eyes in a similar way? This is why the framework also compares each eye with healthy references.
+- How much does image quality drop with a portable camera and without pupil dilation, and how should the model reject a bad photo instead of guessing?
+- Which public fundus datasets are suitable to build a first baseline, and how are their labels defined?
+
+## Next step
+
+In January 2027 I'll decide whether this becomes my main research line. If it does, the next milestone is a first baseline model on public fundus images, documented here as a notebook, with the goal of bringing real results to CNIB 2027.
+
+## Links
+
+- [CNIB 2026, XLIX Congreso Nacional de Ingeniería Biomédica](http://www.cnib.org.mx)
+- [Rosette Lab on Instagram](https://www.instagram.com/therosettelab) (science communication in Spanish)
+
+## References
+
+::: {#refs}
+:::

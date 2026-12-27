@@ -1,0 +1,36 @@
+---
+title: "About"
+toc: false
+---
+
+Hi, I'm **Rosa**. I study biomedical engineering at the Universidad Autónoma del Estado de México (UAEMéx), and I'm preparing for graduate research in biomedical engineering and AI applied to health.
+
+**Rosette Lab Notes** is my public research log. Every note follows the same structure, so a professor or a committee can check my work in a few minutes:
+
+- **Date** and **what I did**
+- **Result**, including what didn't work
+- **Next step**
+- A **summary of about 150 words**, with links and references
+
+## What I work on
+
+- **AI for medical imaging**, starting with portable fundus photography and the optic disc.
+- **Biomedical electronics** with microcontrollers, such as ECG acquisition and functional electrical stimulation.
+- **Neural engineering and brain–computer interfaces**, the area I'd most like to grow into.
+
+## How this log works
+
+My rule is *project → notebook → note → video*: I build or test something, document it in a notebook, write it up here in English, and then explain it in Spanish for a general audience on **Rosette Lab**, my science-communication project.
+
+## Languages
+
+Spanish (native) · English · learning Mandarin
+
+## Find me
+
+::: rl-about-links
+- [Instagram](https://www.instagram.com/therosettelab)
+- [YouTube](https://www.youtube.com/@therosettelab)
+- [TikTok](https://www.tiktok.com/@therosettelab)
+- [RSS feed](index.xml)
+:::
